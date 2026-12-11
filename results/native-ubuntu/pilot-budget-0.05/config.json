@@ -1,0 +1,25 @@
+{
+  "binary": "$REPO/results/native-ubuntu-pilot.test",
+  "dir": "$REPO/examples/budget",
+  "package": "budget",
+  "test": "TestFinishesWithinBudget",
+  "signature": "work took .*, budget 250ms",
+  "quota_ns": 5000000,
+  "period_ns": 100000000,
+  "gomaxprocs": 4,
+  "pairs": 10,
+  "count": 1,
+  "timeout_ns": 60000000000,
+  "seed": 1,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ],
+  "binary_sha256": "0b4633618374ec02eca8312fba2a7504c04d52ae1f1ce5cb53cc704f28374760",
+  "host": {
+    "cpus": "22",
+    "go": "go version go1.27.0 linux/amd64",
+    "kernel": "7.0.0-30-generic"
+  }
+}

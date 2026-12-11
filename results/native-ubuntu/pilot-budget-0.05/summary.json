@@ -1,0 +1,33 @@
+{
+  "test": "TestFinishesWithinBudget",
+  "stress": "0.05 CPUs (`cpu.max` = 5ms of every 100ms)",
+  "baseline": {
+    "runs": 10,
+    "pass": 10,
+    "match": 0,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 0,
+    "match_rate_low": 0,
+    "match_rate_high": 0.30849710781875295
+  },
+  "stressed": {
+    "runs": 10,
+    "pass": 0,
+    "match": 10,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 10,
+    "match_rate_low": 0.6915028921812392,
+    "match_rate_high": 1
+  },
+  "valid_pairs": 10,
+  "pairs_matching_only_stressed": 10,
+  "pairs_matching_only_baseline": 0,
+  "p_one_sided": 0.0009765625,
+  "p_two_sided": 0.001953125,
+  "verdict": "more-under-stress",
+  "warnings": []
+}

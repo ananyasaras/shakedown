@@ -1,0 +1,33 @@
+{
+  "test": "TestTransferWriteResumeAndNextChunkBudget",
+  "stress": "0.1 CPUs (`cpu.max` = 10ms of every 100ms)",
+  "baseline": {
+    "runs": 200,
+    "pass": 200,
+    "match": 0,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 0,
+    "match_rate_low": 0,
+    "match_rate_high": 0.018275340355148564
+  },
+  "stressed": {
+    "runs": 200,
+    "pass": 166,
+    "match": 34,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 200,
+    "match_rate_low": 0.12069562323621849,
+    "match_rate_high": 0.22937160039391535
+  },
+  "valid_pairs": 200,
+  "pairs_matching_only_stressed": 34,
+  "pairs_matching_only_baseline": 0,
+  "p_one_sided": 5.820766091346745e-11,
+  "p_two_sided": 1.164153218269349e-10,
+  "verdict": "more-under-stress",
+  "warnings": []
+}
