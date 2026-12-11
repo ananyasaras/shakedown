@@ -1,0 +1,11 @@
+=== RUN   TestSubFail
+=== RUN   TestSubFail/a
+--- PASS: TestSubFail/a (0.00s)
+=== NAME  TestSubFail
+=== RUN   TestSubFail/b
+    kinds_test.go:47: subtest b broke
+--- FAIL: TestSubFail/b (0.00s)
+=== NAME  TestSubFail
+--- FAIL: TestSubFail (0.00s)
+=== NAME  
+FAIL

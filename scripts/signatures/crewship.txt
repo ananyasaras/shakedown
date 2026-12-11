@@ -1,0 +1,1 @@
+resume_hardening_test\.go:\d+:\s+run\s+run_toctou\s+never\s+reached\s+status\s+"interrupted"\s+\(last="completed",\s+err=<nil>\)

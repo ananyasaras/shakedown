@@ -1,0 +1,31 @@
+=== RUN   TestRace
+==================
+WARNING: DATA RACE
+Read at 0x00c000018428 by goroutine 9:
+  kinds.TestRace.func1()
+      /src/kinds/kinds_test.go:40 +0x2e
+
+Previous write at 0x00c000018428 by goroutine 10:
+  kinds.TestRace.func1()
+      /src/kinds/kinds_test.go:40 +0x44
+
+Goroutine 9 (running) created at:
+  sync.(*WaitGroup).Go()
+      /goroot/src/sync/waitgroup.go:238 +0x72
+  testing.tRunner()
+      /goroot/src/testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      /goroot/src/testing/testing.go:2260 +0x38
+
+Goroutine 10 (finished) created at:
+  sync.(*WaitGroup).Go()
+      /goroot/src/sync/waitgroup.go:238 +0x72
+  testing.tRunner()
+      /goroot/src/testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      /goroot/src/testing/testing.go:2260 +0x38
+==================
+    testing.go:1867: race detected during execution of test
+--- FAIL: TestRace (0.00s)
+=== NAME  
+FAIL

@@ -1,0 +1,5 @@
+=== RUN   TestAssert
+    kinds_test.go:12: value = 1, want 2
+--- FAIL: TestAssert (0.00s)
+=== NAME  
+FAIL

@@ -1,0 +1,8 @@
+=== RUN   TestPanicOtherGoroutine
+panic: worker 7 exploded
+
+goroutine 37 [running]:
+kinds.TestPanicOtherGoroutine.func1()
+	/src/kinds/kinds_test.go:20 +0x2b
+created by kinds.TestPanicOtherGoroutine in goroutine 36
+	/src/kinds/kinds_test.go:20 +0x25

@@ -1,0 +1,5 @@
+=== RUN   TestPass
+    kinds_test.go:50: value = 1, want 2
+--- PASS: TestPass (0.00s)
+=== NAME  
+PASS

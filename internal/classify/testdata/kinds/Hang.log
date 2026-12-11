@@ -1,0 +1,34 @@
+=== RUN   TestHang
+panic: test timed out after 1s
+	running tests:
+		TestHang (1s)
+
+goroutine 21 [running]:
+testing.(*M).startAlarm.func1()
+	/goroot/src/testing/testing.go:2961 +0x605
+created by time.goFunc
+	/goroot/src/time/sleep.go:182 +0x45
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0xc000172008, {0x630c33, 0x8}, 0x7eab98)
+	/goroot/src/testing/testing.go:2268 +0xb3e
+testing.runTests.func1(0xc000172008)
+	/goroot/src/testing/testing.go:2744 +0x85
+testing.tRunner(0xc000172008, 0xc000163a40)
+	/goroot/src/testing/testing.go:2195 +0x21d
+testing.runTests({0x63037c, 0x5}, {0x63037c, 0x5}, 0xc0001220d8, {0x810b60, 0xa, 0xa}, {0xc2beb9e744e2a13d, 0x3ba0f199, ...})
+	/goroot/src/testing/testing.go:2742 +0x9ea
+testing.(*M).Run(0xc000120140)
+	/goroot/src/testing/testing.go:2602 +0xf45
+main.main()
+	_testmain.go:64 +0x165
+
+goroutine 20 [sleep]:
+time.Sleep(0x34630b8a000)
+	/goroot/src/runtime/time.go:368 +0x165
+kinds.TestHang(0xc000172248?)
+	/src/kinds/kinds_test.go:33 +0x54
+testing.tRunner(0xc000172248, 0x7eab98)
+	/goroot/src/testing/testing.go:2195 +0x21d
+created by testing.(*T).Run in goroutine 1
+	/goroot/src/testing/testing.go:2260 +0xb13

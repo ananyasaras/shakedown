@@ -1,0 +1,18 @@
+=== RUN   TestFatalError
+fatal error: sync: unlock of unlocked mutex
+
+goroutine 7 [running]:
+internal/sync.fatal({0x637ccf?, 0xffffffff?})
+	/goroot/src/runtime/panic.go:1207 +0x18
+internal/sync.(*Mutex).unlockSlow(0xc0000184f8, 0xffffffff)
+	/goroot/src/internal/sync/mutex.go:204 +0x37
+internal/sync.(*Mutex).Unlock(0xc0000184f8)
+	/goroot/src/internal/sync/mutex.go:198 +0x39
+sync.(*Mutex).Unlock(0x10afae79c?)
+	/goroot/src/sync/mutex.go:65 +0x15
+kinds.TestFatalError(0xc000198248?)
+	/src/kinds/kinds_test.go:54 +0x45
+testing.tRunner(0xc000198248, 0x7eab90)
+	/goroot/src/testing/testing.go:2195 +0x21d
+created by testing.(*T).Run in goroutine 1
+	/goroot/src/testing/testing.go:2260 +0xb13

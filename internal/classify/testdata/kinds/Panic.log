@@ -1,0 +1,17 @@
+=== RUN   TestPanic
+--- FAIL: TestPanic (0.00s)
+panic: assignment to entry in nil map [recovered, repanicked]
+
+goroutine 22 [running]:
+testing.tRunner.func1.2({0x7cb7d8, 0x80b580})
+	/goroot/src/testing/testing.go:2125 +0x419
+testing.tRunner.func1()
+	/goroot/src/testing/testing.go:2128 +0x65f
+panic({0x7cb7d8?, 0x80b580?})
+	/goroot/src/runtime/panic.go:859 +0x125
+kinds.TestPanic(0xc000170248?)
+	/src/kinds/kinds_test.go:16 +0x32
+testing.tRunner(0xc000170248, 0x7eaba0)
+	/goroot/src/testing/testing.go:2195 +0x21d
+created by testing.(*T).Run in goroutine 1
+	/goroot/src/testing/testing.go:2260 +0xb13
