@@ -1,0 +1,25 @@
+{
+  "binary": "$REPO/bin/sample/natsgo-fixed.test",
+  "dir": "$REPO/candidates/sample/nats.go-fixed/jetstream/test",
+  "package": "github.com/nats-io/nats.go/jetstream/test",
+  "test": "TestKeyValueWithSources",
+  "signature": "(?s).",
+  "quota_ns": 1000000,
+  "period_ns": 10000000,
+  "gomaxprocs": 4,
+  "pairs": 100,
+  "count": 1,
+  "timeout_ns": 60000000000,
+  "seed": 61,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ],
+  "binary_sha256": "22f04fc6150fb1fee36101aa16fab97efe8888363ec32689882df2b7dc5a134d",
+  "host": {
+    "cpus": "22",
+    "go": "go version go1.27.5 linux/amd64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  }
+}

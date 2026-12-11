@@ -1,0 +1,33 @@
+{
+  "test": "TestMQTTRetainedMessageWithDelSubjectIsNotRestored",
+  "stress": "8 competing busy processes; both arms restricted to 4 CPUs",
+  "baseline": {
+    "runs": 100,
+    "pass": 99,
+    "match": 1,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 0,
+    "match_rate_low": 0.000253146032977426,
+    "match_rate_high": 0.054459385392063187
+  },
+  "stressed": {
+    "runs": 100,
+    "pass": 79,
+    "match": 21,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 0,
+    "match_rate_low": 0.13494369570532821,
+    "match_rate_high": 0.30291537935050894
+  },
+  "valid_pairs": 100,
+  "pairs_matching_only_stressed": 21,
+  "pairs_matching_only_baseline": 1,
+  "p_one_sided": 0.00000548362731933592,
+  "p_two_sided": 0.00001096725463867184,
+  "verdict": "more-under-stress",
+  "warnings": []
+}

@@ -1,0 +1,25 @@
+{
+  "binary": "$REPO/bin/sample/raft.test",
+  "dir": "$REPO/candidates/sample/raft",
+  "package": "github.com/hashicorp/raft",
+  "test": "TestRaft_LeadershipTransferLeaderRejectsClientRequests",
+  "signature": "(?s).",
+  "quota_ns": 10000000,
+  "period_ns": 100000000,
+  "gomaxprocs": 4,
+  "pairs": 100,
+  "count": 1,
+  "timeout_ns": 60000000000,
+  "seed": 51,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ],
+  "binary_sha256": "670c01ab9f79bb15d1a680c312224bb32325715d75e47421a6911c1f7946e4a4",
+  "host": {
+    "cpus": "22",
+    "go": "go version go1.27.5 linux/amd64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  }
+}

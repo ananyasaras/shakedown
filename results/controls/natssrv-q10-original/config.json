@@ -1,0 +1,25 @@
+{
+  "binary": "$REPO/bin/sample/natssrv.test",
+  "dir": "$REPO/candidates/sample/nats-server/server",
+  "package": "github.com/nats-io/nats-server/v2/server",
+  "test": "TestMQTTRetainedMessageWithDelSubjectIsNotRestored",
+  "signature": "(?s).",
+  "quota_ns": 1000000,
+  "period_ns": 10000000,
+  "gomaxprocs": 4,
+  "pairs": 100,
+  "count": 1,
+  "timeout_ns": 60000000000,
+  "seed": 61,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ],
+  "binary_sha256": "6dde16074af9e053aec5c2996ac9cdd1c2a5a598b652e58efae33dfff1f7c09f",
+  "host": {
+    "cpus": "22",
+    "go": "go version go1.27.5 linux/amd64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  }
+}

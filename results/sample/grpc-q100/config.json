@@ -1,0 +1,25 @@
+{
+  "binary": "$REPO/bin/sample/grpc.test",
+  "dir": "$REPO/candidates/sample/grpc-go/balancer/autosharding",
+  "package": "google.golang.org/grpc/balancer/autosharding",
+  "test": "Test/AggregatedConnectivityStateAndAutoConnect",
+  "signature": "(?s).",
+  "quota_ns": 10000000,
+  "period_ns": 100000000,
+  "gomaxprocs": 4,
+  "pairs": 100,
+  "count": 1,
+  "timeout_ns": 60000000000,
+  "seed": 51,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ],
+  "binary_sha256": "b2272e2f87cb096e15ee57c25d511d8f9343c1c03d9266b109adc934770c6e69",
+  "host": {
+    "cpus": "22",
+    "go": "go version go1.27.5 linux/amd64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  }
+}

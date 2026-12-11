@@ -1,0 +1,32 @@
+{
+  "binary": "$REPO/bin/sample/quic.test",
+  "dir": "$REPO/candidates/sample/quic-go/internal/utils",
+  "package": "github.com/quic-go/quic-go/internal/utils",
+  "test": "TestRandomNumbers",
+  "signature": "(?s).",
+  "quota_ns": 0,
+  "period_ns": 100000000,
+  "gomaxprocs": 4,
+  "pairs": 100,
+  "count": 1,
+  "timeout_ns": 60000000000,
+  "seed": 51,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ],
+  "pin": 4,
+  "hogs": 8,
+  "hog_command": [
+    "$REPO/bin/shakedown",
+    "hog",
+    "2m0s"
+  ],
+  "binary_sha256": "5628f876fb2d897d08fa823a8424db60b35e467af704bca7787f129150b7ab09",
+  "host": {
+    "cpus": "22",
+    "go": "go version go1.27.5 linux/amd64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  }
+}

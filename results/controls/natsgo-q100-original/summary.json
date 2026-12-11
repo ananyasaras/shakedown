@@ -1,0 +1,33 @@
+{
+  "test": "TestKeyValueWithSources",
+  "stress": "0.1 CPUs (`cpu.max` = 10ms of every 100ms)",
+  "baseline": {
+    "runs": 100,
+    "pass": 98,
+    "match": 2,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 0,
+    "match_rate_low": 0.0024313368239424755,
+    "match_rate_high": 0.07038393247105176
+  },
+  "stressed": {
+    "runs": 100,
+    "pass": 98,
+    "match": 2,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 99,
+    "match_rate_low": 0.0024313368239424755,
+    "match_rate_high": 0.07038393247105176
+  },
+  "valid_pairs": 100,
+  "pairs_matching_only_stressed": 2,
+  "pairs_matching_only_baseline": 2,
+  "p_one_sided": 0.6875,
+  "p_two_sided": 1,
+  "verdict": "no-difference-shown",
+  "warnings": []
+}

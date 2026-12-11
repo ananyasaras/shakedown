@@ -1,0 +1,35 @@
+{
+  "test": "TestRandomNumbers",
+  "stress": "0.1 CPUs (`cpu.max` = 10ms of every 100ms)",
+  "baseline": {
+    "runs": 100,
+    "pass": 100,
+    "match": 0,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 0,
+    "match_rate_low": 0,
+    "match_rate_high": 0.03621669264516446
+  },
+  "stressed": {
+    "runs": 100,
+    "pass": 100,
+    "match": 0,
+    "other": 0,
+    "timeout": 0,
+    "invalid": 0,
+    "throttled": 16,
+    "match_rate_low": 0,
+    "match_rate_high": 0.03621669264516446
+  },
+  "valid_pairs": 100,
+  "pairs_matching_only_stressed": 0,
+  "pairs_matching_only_baseline": 0,
+  "p_one_sided": 1,
+  "p_two_sided": 1,
+  "verdict": "never-seen",
+  "warnings": [
+    "The CPU quota throttled only 16 of 100 stressed runs. Lower -cpus or raise -count."
+  ]
+}
