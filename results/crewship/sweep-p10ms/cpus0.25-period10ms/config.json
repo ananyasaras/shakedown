@@ -1,0 +1,25 @@
+{
+  "binary": "$REPO/bin/crewship.test",
+  "dir": "$REPO/candidates/crewship/internal/pipeline",
+  "package": "github.com/crewship-ai/crewship/internal/pipeline",
+  "test": "TestResume_DefinitionEditedWhileWaitingForSlot_Interrupted",
+  "signature": "resume_hardening_test\\.go:\\d+:\\s+run\\s+run_toctou\\s+never\\s+reached\\s+status\\s+\"interrupted\"\\s+\\(last=\"completed\",\\s+err=\u003cnil\u003e\\)",
+  "quota_ns": 2500000,
+  "period_ns": 10000000,
+  "gomaxprocs": 4,
+  "pairs": 20,
+  "count": 1,
+  "timeout_ns": 60000000000,
+  "seed": 41,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ],
+  "binary_sha256": "62bc88c9e51f8015026a3831847d6be0d62ad6a76f942509cd4771743fef19f0",
+  "host": {
+    "cpus": "22",
+    "go": "go version go1.27.5 linux/amd64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  }
+}

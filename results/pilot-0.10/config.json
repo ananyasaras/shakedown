@@ -1,0 +1,18 @@
+{
+  "binary": "$REPO/bin/sandrun.test",
+  "dir": "candidates/delinoio-mono/go/sandrun",
+  "package": "github.com/delinoio/mono/go/sandrun",
+  "test": "TestTransferWriteResumeAndNextChunkBudget",
+  "signature": "transfer_test\\.go:\\d+: wrote \\d+ bytes in \\d+ requests with progress \\[[^\\]]*\\]: deadline_exceeded: sandrun: file transfer retry budget expired: context deadline exceeded",
+  "quota_ns": 10000000,
+  "period_ns": 100000000,
+  "gomaxprocs": 4,
+  "pairs": 10,
+  "timeout_ns": 60000000000,
+  "seed": 1,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ]
+}

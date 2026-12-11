@@ -1,0 +1,25 @@
+{
+  "binary": "$REPO/results/example-budget.test",
+  "dir": "$REPO/examples/budget",
+  "package": "budget",
+  "test": "TestFinishesWithinBudget",
+  "signature": "work took .*, budget 250ms",
+  "quota_ns": 5000000,
+  "period_ns": 100000000,
+  "gomaxprocs": 4,
+  "pairs": 5,
+  "count": 1,
+  "timeout_ns": 60000000000,
+  "seed": 1,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ],
+  "binary_sha256": "f283cff3f5e48798b3f1a343e385fbeec07c491713675a63d3626ad2a4c6ef50",
+  "host": {
+    "cpus": "22",
+    "go": "go version go1.27.5 linux/amd64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "binary": "$REPO/bin/mtgo.test",
+  "dir": "$REPO/candidates/mtgo/telegram",
+  "package": "github.com/mtgo-labs/mtgo/telegram",
+  "test": "TestReconnectManagerConcurrentStartStop",
+  "signature": "connection_lifecycle_test\\.go:\\d+: reconnect manager remained running after Stop",
+  "quota_ns": 0,
+  "period_ns": 100000000,
+  "gomaxprocs": 4,
+  "pairs": 10,
+  "count": 100,
+  "timeout_ns": 60000000000,
+  "seed": 20,
+  "env": [
+    "PATH=<omitted>",
+    "HOME=$HOME",
+    "GOMAXPROCS=4"
+  ],
+  "pin": 4,
+  "hogs": 8,
+  "hog_command": [
+    "$REPO/bin/shakedown",
+    "hog",
+    "2m0s"
+  ],
+  "binary_sha256": "0dd42b243854accab83bf5985cd48f1a3acc6c212a9d22a11ca9eb8dfa7c1b6f",
+  "host": {
+    "cpus": "22",
+    "go": "go version go1.27.5 linux/amd64",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2"
+  }
+}
