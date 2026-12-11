@@ -1,0 +1,7 @@
+# Third-party clones, fetched by scripts/setup-candidates.sh
+candidates/
+# Built binaries
+bin/
+*.test
+*.tmp
+__pycache__/
