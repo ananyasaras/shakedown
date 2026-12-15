@@ -36,9 +36,9 @@ func TestHang(t *testing.T) {
 func TestRace(t *testing.T) {
 	var n int
 	var wg sync.WaitGroup
-	for range 2 {
-		wg.Go(func() { n++ })
-	}
+	wg.Add(2) // not wg.Go, which needs Go 1.25
+	go func() { n++; wg.Done() }()
+	go func() { n++; wg.Done() }()
 	wg.Wait()
 }
 

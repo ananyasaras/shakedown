@@ -93,7 +93,7 @@ func TestEndToEnd(t *testing.T) {
 			t.Fatal(err)
 		}
 		for name, content := range map[string]string{
-			"go.mod":    "module example\n\ngo 1.27\n",
+			"go.mod":    "module example\n\ngo 1.24\n",
 			"x_test.go": "package x\nimport \"testing\"\nfunc TestX(t *testing.T) {" + body + "}\n",
 		} {
 			if err := os.WriteFile(filepath.Join(path, name), []byte(content), 0o644); err != nil {

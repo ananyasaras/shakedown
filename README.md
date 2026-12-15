@@ -27,9 +27,10 @@ design decisions.
 ## Requirements
 
 - Linux with cgroup v2 and a systemd user session (`systemd-run --user` must work). Root is not needed.
-- Go 1.27 or later on `PATH`.
+- Go 1.24 or later on `PATH`.
 
-Tested on WSL2 and on native Ubuntu 26.04.
+Tested on WSL2 and on native Ubuntu 26.04. CI runs Go 1.24 and the current release on Ubuntu 24.04. The study
+used Go 1.27.
 
 ## Install
 
