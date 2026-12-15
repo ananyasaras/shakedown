@@ -408,6 +408,11 @@ func reexec() error {
 	if err != nil {
 		return fmt.Errorf("systemd-run is needed to get a delegated cgroup: %w", err)
 	}
+	// Try an empty scope first: after exec, systemd-run's own message would be
+	// all the user sees, and it does not say what to do.
+	if out, err := exec.Command(systemdRun, "--user", "--scope", "--quiet", "--collect", "--", "true").CombinedOutput(); err != nil {
+		return noSessionError(string(out), err)
+	}
 	self, err := os.Executable()
 	if err != nil {
 		return err
@@ -415,4 +420,16 @@ func reexec() error {
 	argv := append([]string{"systemd-run", "--user", "--scope", "--quiet", "--collect",
 		"--property=Delegate=yes", "--description=shakedown", "--", self}, os.Args[1:]...)
 	return syscall.Exec(systemdRun, argv, append(os.Environ(), delegatedEnv+"=1"))
+}
+
+func noSessionError(output string, err error) error {
+	return fmt.Errorf(`cannot start a systemd user scope: %s (%w)
+
+shakedown needs cgroup v2 and a systemd user session. Test it with:
+    systemd-run --user --scope -- true
+  over SSH or as a service user:  sudo loginctl enable-linger "$USER"
+                                  export XDG_RUNTIME_DIR=/run/user/$(id -u)
+  on WSL2:  add "systemd=true" under [boot] in /etc/wsl.conf, then run "wsl --shutdown" in Windows
+  in a container:  there is usually no systemd; run on the host or a virtual machine`,
+		strings.TrimSpace(output), err)
 }

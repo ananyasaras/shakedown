@@ -220,3 +220,15 @@ func TestNeedsEnv(t *testing.T) {
 		}
 	}
 }
+
+func TestNoUserSessionIsExplained(t *testing.T) {
+	if _, err := exec.LookPath("systemd-run"); err != nil {
+		t.Skip("needs systemd-run")
+	}
+	t.Setenv("XDG_RUNTIME_DIR", t.TempDir())
+	t.Setenv("DBUS_SESSION_BUS_ADDRESS", "")
+	err := reexec() // returns only on failure
+	if err == nil || !strings.Contains(err.Error(), "enable-linger") {
+		t.Errorf("reexec without a session: %v", err)
+	}
+}
