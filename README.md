@@ -24,6 +24,21 @@ chance.
 Which of the two provokes a failure differs from test to test. [docs/design.md](docs/design.md) explains the
 design decisions.
 
+## Why not just use stress?
+
+Go's [stress](https://pkg.go.dev/golang.org/x/tools/cmd/stress) runs a test binary repeatedly in parallel and
+collects the failures, and its `-failure` flag keeps only those matching a regular expression. If that
+reproduces your failure, it is the simpler tool. [Shaker](https://github.com/STAR-RG/shaker) looks for flaky
+tests in Maven and pytest projects by running them under added machine load.
+
+Shakedown answers a narrower question: does a particular pressure change how often this failure happens? It
+pairs runs with and without the pressure, one at a time, tests the difference, and can compare a test before
+and after a fix.
+
+Research supports looking at resources. In [The Effects of Computational Resources on Flaky
+Tests](https://arxiv.org/abs/2310.12132) (Silva et al.), 46.5% of the flaky tests studied were affected by the
+CPU and memory available. That study covered Java, JavaScript and Python projects, not Go.
+
 ## Requirements
 
 - Linux with cgroup v2 and a systemd user session (`systemd-run --user` must work). Root is not needed.
