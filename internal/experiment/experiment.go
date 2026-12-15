@@ -47,7 +47,11 @@ type Config struct {
 	// which a signature can match.
 	TestTimeout time.Duration `json:"test_timeout_ns,omitempty"`
 	Seed        uint64        `json:"seed"`
-	Env         []string      `json:"env"` // the complete test environment
+	Env         []string      `json:"env"` // the test environment, apart from ExtraEnv
+	// ExtraEnv holds the caller's variables. Their values may be secrets, so
+	// only the names are saved.
+	ExtraEnv      []string `json:"-"`
+	ExtraEnvNames []string `json:"extra_env_names,omitempty"`
 
 	// Contention stress. Pin restricts BOTH arms to that many CPUs; Hogs busy
 	// processes compete with the test on them in the stressed arm only.
@@ -65,6 +69,9 @@ type Config struct {
 	BinarySHA256 string            `json:"binary_sha256"`
 	Host         map[string]string `json:"host,omitempty"`
 }
+
+// testEnv is the whole environment of the test under study.
+func (c Config) testEnv() []string { return slices.Concat(c.Env, c.ExtraEnv) }
 
 // Repeats is the number of times each trial runs the test.
 func (c Config) Repeats() int { return max(c.Count, 1) }
@@ -257,7 +264,7 @@ func checkTestExists(ctx context.Context, cfg Config) error {
 		want = "=== RUN   " + cfg.Test
 	}
 	cmd := exec.CommandContext(ctx, cfg.Binary, args...)
-	cmd.Dir, cmd.Env = cfg.Dir, cfg.Env
+	cmd.Dir, cmd.Env = cfg.Dir, cfg.testEnv()
 	out, err := cmd.Output()
 	// A failing subtest still proves that it exists.
 	var exit *exec.ExitError
@@ -335,7 +342,7 @@ func trial(ctx context.Context, sandbox Sandbox, cfg Config, sig *regexp.Regexp,
 		// By default a backstop in case the harness itself is killed.
 		"-test.timeout="+cfg.testTimeout().String())
 	cmd.Dir = dir
-	cmd.Env = cfg.Env
+	cmd.Env = cfg.testEnv()
 	cmd.Stdout, cmd.Stderr = &out, &out
 	cmd.SysProcAttr = &syscall.SysProcAttr{}
 	g.Attach(cmd.SysProcAttr)

@@ -66,6 +66,15 @@ For your own test:
     # Print a finished report again.
     shakedown report results/run
 
+### Environment variables
+
+Tests run with only `PATH`, `HOME` and `GOMAXPROCS`. Pass anything else with `-env`:
+
+    shakedown -dir ./pkg -test TestName -signature 'regexp' -env DATABASE_URL -env LOG_LEVEL=debug -out results/run
+
+Only the names are saved in `config.json`. Prefer the `NAME` form for secrets, which keeps the value off the
+command line. Whatever the test prints is still written to the logs.
+
 ### Checking a fix
 
 Give a second build to run both under the same conditions, in random order:
@@ -89,6 +98,7 @@ the report gives the highest failure rate the data still allow.
 | `-dir` | `.` | package directory where the binary is built and run |
 | `-bin` | | use a binary made by `go test -c` |
 | `-pkg` | from `go list` | package import path |
+| `-env` | | `NAME=VALUE`, or `NAME` to copy it from your shell; repeatable |
 | `-after-dir`, `-after-bin` | off | second build to compare with the first |
 | `-cpus` | `0.1` | CPU limit of the stressed run; a comma list sweeps; `none` disables it |
 | `-period` | `100ms` | quota period, at most 1s, with a quota of at least 1ms; a comma list sweeps |

@@ -102,6 +102,11 @@ func run(args []string) error {
 	fs.DurationVar(&cfg.TestTimeout, "test-timeout", 0, "go test's own -test.timeout; set below -timeout to count hangs as \"panic: test timed out\"")
 	fs.Uint64Var(&cfg.Seed, "seed", 1, "seed for the order within pairs")
 	fs.StringVar(&out, "out", "", "new directory for results")
+	var env []string
+	fs.Func("env", "variable for the test: NAME=VALUE, or NAME to copy it from your shell; repeatable; only names are saved", func(s string) error {
+		env = append(env, s)
+		return nil
+	})
 	fs.Usage = func() {
 		fmt.Fprint(fs.Output(), usage)
 		fs.PrintDefaults()
@@ -142,6 +147,9 @@ func run(args []string) error {
 		return errors.New("need pairs >= 1, count >= 1, gomaxprocs >= 1")
 	}
 	cfg.Quota, cfg.Period = limits[0].quota, limits[0].period
+	if cfg.ExtraEnv, cfg.ExtraEnvNames, err = parseEnv(env); err != nil {
+		return err
+	}
 
 	if os.Getenv(delegatedEnv) == "" {
 		return reexec()
@@ -304,6 +312,29 @@ func mustNotExist(path string) error {
 	return nil
 }
 
+// parseEnv resolves the -env arguments into NAME=VALUE entries and their names.
+func parseEnv(args []string) (env, names []string, err error) {
+	for _, arg := range args {
+		name, value, given := strings.Cut(arg, "=")
+		switch {
+		case name == "":
+			return nil, nil, errors.New("-env needs a variable name")
+		case name == "PATH" || name == "HOME" || name == "GOMAXPROCS":
+			return nil, nil, fmt.Errorf("-env %s: already set by shakedown (GOMAXPROCS: use -gomaxprocs)", name)
+		case slices.Contains(names, name):
+			return nil, nil, fmt.Errorf("-env %s given twice", name)
+		}
+		if !given {
+			var ok bool
+			if value, ok = os.LookupEnv(name); !ok {
+				return nil, nil, fmt.Errorf("-env %s: not set in your shell", name)
+			}
+		}
+		env, names = append(env, name+"="+value), append(names, name)
+	}
+	return env, names, nil
+}
+
 type limit struct{ quota, period time.Duration }
 
 // parseLimits crosses the two comma lists and applies the kernel's bounds
@@ -366,6 +397,6 @@ func reexec() error {
 		return err
 	}
 	argv := append([]string{"systemd-run", "--user", "--scope", "--quiet", "--collect",
-		"--property=Delegate=yes", "--", self}, os.Args[1:]...)
+		"--property=Delegate=yes", "--description=shakedown", "--", self}, os.Args[1:]...)
 	return syscall.Exec(systemdRun, argv, append(os.Environ(), delegatedEnv+"=1"))
 }

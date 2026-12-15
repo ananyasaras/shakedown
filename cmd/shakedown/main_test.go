@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -142,5 +143,78 @@ func TestEndToEnd(t *testing.T) {
 	}
 	if !strings.HasPrefix(string(signature), `budget_test\.go:\d+:\s+work`) {
 		t.Errorf("signature = %s", signature)
+	}
+}
+
+func TestParseEnv(t *testing.T) {
+	t.Setenv("FROM_SHELL", "s3cret")
+	env, names, err := parseEnv([]string{"A=x=y", "EMPTY=", "FROM_SHELL"})
+	if err != nil || !slices.Equal(env, []string{"A=x=y", "EMPTY=", "FROM_SHELL=s3cret"}) ||
+		!slices.Equal(names, []string{"A", "EMPTY", "FROM_SHELL"}) {
+		t.Fatalf("parseEnv = %q, %q, %v", env, names, err)
+	}
+	for _, bad := range [][]string{{"=x"}, {"PATH=/x"}, {"GOMAXPROCS=1"}, {"A=1", "A=2"}, {"SHAKEDOWN_UNSET_VARIABLE"}} {
+		if _, _, err := parseEnv(bad); err == nil {
+			t.Errorf("parseEnv(%q): want error", bad)
+		}
+	}
+}
+
+// TestEnvReachesTest checks that -env values reach the test and are not saved.
+func TestEnvReachesTest(t *testing.T) {
+	if testing.Short() || exec.Command("systemd-run", "--user", "--scope", "--quiet", "--", "true").Run() != nil {
+		t.Skip("needs a systemd user session")
+	}
+	tmp := t.TempDir()
+	tool := filepath.Join(tmp, "shakedown")
+	if out, err := exec.Command("go", "build", "-o", tool, ".").CombinedOutput(); err != nil {
+		t.Fatalf("build: %v\n%s", err, out)
+	}
+	pkg := filepath.Join(tmp, "pkg")
+	if err := os.Mkdir(pkg, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for name, text := range map[string]string{
+		"go.mod": "module needsenv\n\ngo 1.24\n",
+		"env_test.go": `package needsenv
+
+import (
+	"os"
+	"testing"
+)
+
+func TestNeedsEnv(t *testing.T) {
+	if os.Getenv("DIRECT") != "value-direct" || os.Getenv("COPIED") != "value-copied" {
+		t.Fatal("variables missing")
+	}
+}
+`,
+	} {
+		if err := os.WriteFile(filepath.Join(pkg, name), []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	out := filepath.Join(tmp, "run")
+	cmd := exec.Command(tool, "-dir", pkg, "-test", "TestNeedsEnv", "-signature", "variables missing",
+		"-env", "DIRECT=value-direct", "-env", "COPIED", "-cpus", "1", "-pairs", "1", "-out", out)
+	cmd.Env = append(os.Environ(), delegatedEnv+"=", "COPIED=value-copied")
+	if log, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("shakedown: %v\n%s", err, log)
+	}
+	results, err := os.ReadFile(filepath.Join(out, "results.jsonl"))
+	if err != nil || strings.Count(string(results), `"outcome":"pass"`) != 2 {
+		t.Fatalf("want two passing runs: %v\n%s", err, results)
+	}
+	for _, file := range []string{"config.json", "report.md", "summary.json", "results.jsonl"} {
+		b, err := os.ReadFile(filepath.Join(out, file))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(string(b), "value-") {
+			t.Errorf("%s contains a variable's value", file)
+		}
+		if file == "config.json" && !strings.Contains(string(b), `"COPIED"`) {
+			t.Errorf("config.json does not name the variables:\n%s", b)
+		}
 	}
 }

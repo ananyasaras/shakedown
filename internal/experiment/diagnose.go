@@ -72,8 +72,13 @@ func Diagnose(dir string, cfg Config, results []Result) (string, error) {
 	if cfg.Pin > 0 {
 		pin = fmt.Sprintf("taskset -c 0-%d ", cfg.Pin-1)
 	}
-	fmt.Fprintf(&s, "    cd %s\n    for i in $(seq 20); do\n      GOMAXPROCS=%d %ssystemd-run --user --scope --quiet -p CPUQuota=%g%% -p CPUQuotaPeriodSec=%dms -- \\\n        %s -test.run=%s -test.count=%d\n    done\n",
-		shellQuote(cfg.Dir), cfg.GOMAXPROCS, pin, 100*float64(cfg.Quota)/float64(cfg.Period),
+	// Values are not saved: take them from the shell that runs this.
+	vars := ""
+	for _, name := range cfg.ExtraEnvNames {
+		vars += fmt.Sprintf("%s=\"$%s\" ", name, name)
+	}
+	fmt.Fprintf(&s, "    cd %s\n    for i in $(seq 20); do\n      %sGOMAXPROCS=%d %ssystemd-run --user --scope --quiet -p CPUQuota=%g%% -p CPUQuotaPeriodSec=%dms -- \\\n        %s -test.run=%s -test.count=%d\n    done\n",
+		shellQuote(cfg.Dir), vars, cfg.GOMAXPROCS, pin, 100*float64(cfg.Quota)/float64(cfg.Period),
 		cfg.Period.Milliseconds(), shellQuote(cfg.Binary), shellQuote(RunPattern(cfg.Test)), cfg.Repeats())
 	return s.String(), nil
 }
