@@ -31,7 +31,8 @@ in a user scope with `Delegate=yes`. A group may not both hold processes and pas
 - **GOMAXPROCS.** Since Go 1.25 the runtime lowers it under a CPU quota (22 became 2 here). Unpinned, the
   arms would differ in parallelism as well as CPU time.
 - **The binary.** Built once, before any limit exists, and its SHA-256 recorded.
-- **The environment.** Only `PATH`, `HOME` and `GOMAXPROCS`, so a shell variable cannot change a result.
+- **The environment.** Only `PATH`, `HOME`, `GOMAXPROCS` and the variables named with `-env`, so no other shell
+  variable can change a result.
 - **CPU affinity** (contention): both arms get the same K CPUs; only the competitors differ.
 - **Order.** Which arm goes first in a pair is random, from a recorded seed, so drift does not favour one.
 - **One run at a time**, so the experiment does not stress itself.

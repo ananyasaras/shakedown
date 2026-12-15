@@ -79,6 +79,19 @@ Tests run with only `PATH`, `HOME` and `GOMAXPROCS`. Pass anything else with `-e
 Only the names are saved in `config.json`. Prefer the `NAME` form for secrets, which keeps the value off the
 command line. Whatever the test prints is still written to the logs.
 
+### Race detector and build tags
+
+Shakedown builds with `go test -c`, which reads `GOFLAGS`:
+
+    GOFLAGS='-race -tags=integration' shakedown -dir ./pkg -test TestName -signature 'regexp' -out results/run
+
+Or build the binary yourself and pass it with `-bin`. Add `-pkg` if every file in the package is behind a tag:
+
+    go test -c -race -tags=integration -o pkg.test ./pkg
+    shakedown -bin pkg.test -dir ./pkg -pkg example.com/module/pkg -test TestName -signature 'regexp' -out results/run
+
+`-race` needs a C compiler. To match a data race, pass the report to `shakedown signature`.
+
 ### Checking a fix
 
 Give a second build to run both under the same conditions, in random order:
