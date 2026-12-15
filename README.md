@@ -1,6 +1,14 @@
 # Shakedown
 
+[![CI](https://github.com/ananyasaras/shakedown/actions/workflows/ci.yml/badge.svg)](https://github.com/ananyasaras/shakedown/actions/workflows/ci.yml)
+
 Shakedown tests whether CPU pressure makes a particular flaky Go test failure happen more often.
+
+![Recorded run of the example: 0 of 5 failures without stress, 5 of 5 with it](docs/demo.svg)
+
+The recording runs the deliberately fragile test in `examples/budget`; the rest of the report is not shown. On a
+real project, an upstream fix for a nats-server test was checked with both builds interleaved: the old test
+failed 14 of 100 runs under a CPU quota and the fixed one 0 of 100 ([details](docs/results.md)).
 
 A test that fails now and then in CI is hard to investigate by rerunning it: failures are rare, unrelated
 failures get mixed in, and a few extra red runs may be chance. Shakedown runs the test in pairs, with and
