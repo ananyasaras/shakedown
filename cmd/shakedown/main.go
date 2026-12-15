@@ -14,6 +14,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"runtime"
+	"runtime/debug"
 	"slices"
 	"strconv"
 	"strings"
@@ -42,6 +43,7 @@ Usage:
   shakedown ... -after-dir PKGDIR2      compare two builds under the same conditions
   shakedown signature < failure.log    print a signature for the first failure
   shakedown report RESULTDIR           re-print a finished experiment
+  shakedown -version                   print the version
 
 Flags:
 `
@@ -56,6 +58,10 @@ func run(args []string) error {
 		}
 		for start := time.Now(); time.Since(start) < d; {
 		}
+		return nil
+	}
+	if len(args) == 1 && (args[0] == "-version" || args[0] == "--version") {
+		fmt.Printf("shakedown %s (%s)\n", version(), runtime.Version())
 		return nil
 	}
 	// `shakedown report DIR` re-renders a finished experiment.
@@ -374,14 +380,24 @@ func render(dir string, cfg experiment.Config, results []experiment.Result) (str
 	return experiment.Report(cfg, results) + details, err
 }
 
+// version is the module version Go stamped into the binary: the tag for an
+// installed release, or one derived from the commit for a build from a clone.
+func version() string {
+	if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" {
+		return info.Main.Version
+	}
+	return "(devel)"
+}
+
 // host records the machine and toolchain.
 func host() map[string]string {
 	kernel, _ := os.ReadFile("/proc/sys/kernel/osrelease")
 	goVersion, _ := exec.Command("go", "version").Output()
 	return map[string]string{
-		"kernel": strings.TrimSpace(string(kernel)),
-		"go":     strings.TrimSpace(string(goVersion)),
-		"cpus":   strconv.Itoa(runtime.NumCPU()),
+		"shakedown": version(),
+		"kernel":    strings.TrimSpace(string(kernel)),
+		"go":        strings.TrimSpace(string(goVersion)),
+		"cpus":      strconv.Itoa(runtime.NumCPU()),
 	}
 }
 

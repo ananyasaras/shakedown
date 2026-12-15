@@ -66,6 +66,9 @@ For your own test:
     # Print a finished report again.
     shakedown report results/run
 
+    # Print the version, for bug reports.
+    shakedown -version
+
 ### Environment variables
 
 Tests run with only `PATH`, `HOME` and `GOMAXPROCS`. Pass anything else with `-env`:

@@ -23,8 +23,10 @@ func TestParseLimits(t *testing.T) {
 }
 
 func TestCommandLine(t *testing.T) {
-	if err := run([]string{"-h"}); err != nil {
-		t.Errorf("-h: %v", err)
+	for _, arg := range []string{"-h", "-version"} {
+		if err := run([]string{arg}); err != nil {
+			t.Errorf("%s: %v", arg, err)
+		}
 	}
 	for _, args := range [][]string{
 		{},
